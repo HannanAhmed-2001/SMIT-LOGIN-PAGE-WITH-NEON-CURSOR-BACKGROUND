@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./dashboard.css">
+  <title>Dashboard page BG NEON CURSOR</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* neon cursor canvas background setup */
+    body, html, #app {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #app {
+      overflow-x: hidden ;
+      touch-action: pan-up;
+      position: relative;
+      z-index: 1;
+    }
+
+    #app canvas {
+      display: block;
+      position: fixed;
+      z-index: -1;
+      top: 0;
+      left: 0;
+    }
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-color: #cbcbcb !important;
+ 
+}
+.top-nav{
+  display: none;
+}
+nav.fixed-bottom{
+  display: none;
+
+}
+.bottom-nav{
+  display: none;
+}
+.sidebar .logo{
+  border-bottom:1px solid #cdcdcd ;
+}
+.sidebar .logo img{
+  width: 6rem;
+  height: auto;
+}
+.sidebar a{
+  
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  color: #000;
+}
+.links{
+  display: flex;
+  flex-direction: column;
+align-items: left;
+justify-content: center;
+gap: 0.5rem;
+
+}
+.sidebar .active{
+  background-color: rgb(226, 240, 255);
+}
+
+.sidebar .fixed-bottom img{
+    width: 2.2rem;
+  height: auto;
+  border-radius: 100%;
+}
+.container1{
+  display: flex;
+  margin-left: 15%;
+  width: 85%;
+  padding: 0.5rem;
+}
+.sidebar .fixed-bottom{
+  padding: 0.5rem;
+}
+.section-1{
+  width: 70% !important;;
+}
+.section-1>h3{
+  padding: 0.5rem 1rem 2rem 0.5rem;
+  color: #fff;
+  margin-top: 50px;
+}
+.section-1 .card-body>div{
+  display: flex;
+  justify-content: space-between;
+}
+.section-1 .card-body>div img{
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+  padding: 0.5rem;
+}
+.section-1 .card-body>div img.greenbg{
+  background-color: #d1fae5;
+}
+.section-1 .card-body>div img.bluebg{
+  background-color: #efe6ff;
+}
+.section-1 .card-body h5{
+  font-weight: 400;
+}
+.section-1 .card{
+  border-radius: 0.8rem !important;
+}
+#active-course, .fee{
+  padding: 1rem;
+  font-weight: bolder;
+  color: #fff;
+  font-size: 1.1rem;
+}
+.card span{
+  background-color: #fff;
+  padding: 0.2rem 0.5rem 0.2rem 0.5rem;
+  border-radius: 0.2rem;
+  border: 1px solid #e0e0e0;
+  margin-right: 0.5rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem !important;
+  font-size: 0.8rem;
+
+}
+.card{
+  overflow:hidden !important;
+}
+.card-header-smit{
+  padding: 1rem !important;
+  background-color: #f8fafc !important;
+}
+h3.web-course{
+  font-weight: 400 !important;
+}
+.card-body .details{
+  width: 49% !important;
+
+  padding-left: 1rem;
+}
+.details-container{
+  display: flex;
+}
+.main-table{
+  display: none;
+}
+.table-container{
+  display: none;
+}
+
+.table-responsive{
+  background-color: transparent !important;
+}
+.section-2{
+  width: 30% !important;
+  padding: 0.5rem;
+  margin-top: 43px;
+}
+.section-2 .calendar{
+  border-radius:1rem;
+  margin-top: 5rem !important;
+}
+nav{
+    background-color: rgb(230, 230, 230);
+    border-radius: 0.5rem;
+   padding: 0.2rem;
+    display: flex;
+    justify-content: space-evenly;
+    font-size: 0.9rem;
+}
+nav a{
+    text-decoration: none;
+    text-align: center;
+    color: #000;
+}
+button{
+   
+    border: none;
+    border-radius:0.1rem !important;
+    padding: 0.1rem;
+    background-color: rgb(230, 230, 230);
+}
+.active{
+    background-color: #fff;
+}
+@media(max-width:1024px){
+  .sidebar{
+    display: none;
+  }
+  .container1{
+    margin: 0 auto;
+    width: 100%;
+    display: block;
+
+  }
+
+.section-1 {
+        padding-bottom: 5rem;
+    }
+
+
+  .section-1{
+    width: 100% !important;
+  }
+  .table-responsive{
+    display: none;
+  }
+  h3.web-course{
+    font-size: 1.3rem;
+  }
+  nav.fixed-bottom{
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem;
+    font-size: 1.4rem;
+    background-color: #fff;
+    box-shadow: 0px -1px 8px gray;
+  }
+.table-container{
+  display: flex !important;
+  justify-content: space-between !important;
+}
+.right{
+  text-align: right;
+}
+.main-table{
+  display: block;
+  padding: 1rem;
+  border: 1px solid #cdcdcd;
+  border-radius: 0.5rem;
+  color: #fff;
+  
+}
+.section-2{
+  width: 100% !important;
+  margin-top: 0 !important;
+}
+.section-2 .calendar{
+  margin-top: 0.5rem !important;
+}
+.fixed-bottom .active{
+color: rgb(0, 123, 255);
+}
+ .top-nav{
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff;
+  box-shadow: 0px 1px 2px grey;
+ }
+  .top-nav i{
+  font-size: 1.8rem;
+  padding: 0.4rem;
+  margin-right: 24px;
+  color: #0d6efd !important;
+ }
+ .top-nav img{
+    width: 3rem;
+  height: auto;
+  border-radius: 100%;
+  padding: 0.1rem;
+ }
+}
+
+/* neon cursor canvas background setup */
+body, html, #app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+}
+
+#app {
+  overflow-x: hidden;
+  touch-action: pan-up;
+  position: relative;
+  z-index: 1;
+}
+
+#app canvas {
+  display: block;
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-color: rgba(255,255,255,0.2) !important;
+}
+
+/* Transparent Sidebar */
+.sidebar {
+  width: 15% !important;
+  min-height:100vh !important;
+  background:rgba(255,255,255,0.1) !important;
+   border-right: 1px solid rgba(255,255,255,0.04);
+  color: #fff;
+}
+.sidebar a {
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  color: #fff !important;
+}
+ .sidebar .links a:hover{ background:  rgb(0, 123, 255); transform:translateY(-1px); }
+    .sidebar .links a.active{ background:  rgb(0, 123, 255); color:#fff; }
+
+/* Transparent Cards */
+.card {
+  background: transparent !important;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  border-radius: 0.8rem !important;
+}
+.card-header-smit {
+  background: rgba(255,255,255,0.05) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  color: #fff !important;
+}
+
+/* Transparent table */
+.table {
+  background: rgba(255,255,255,0.05) !important;
+  backdrop-filter: blur(10px);
+  color: #fff;
+}
+.table td, 
+.table th {
+  background: transparent !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,0.2) !important;
+}
+
+/* Transparent nav and buttons */
+nav {
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+nav a, button {
+  color: #fff !important;
+  background: transparent !important;
+}
+.pages button:hover {
+  background:#0d6efd !important;
+  color: #fff !important;
+}
+
+/* Calendar Days */
+.card span {
+  background: rgba(255,255,255,0.08) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.fixed-bottom{
+  margin-top: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: .6rem !;
+}
+
+/* Top and Bottom navbars */
+.top-nav, .fixed-bottom {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+@media(max-width: 768px) {
+      /* Hide sidebar in mobile */
+      .sidebar {
+        display: none;
+      }
+
+      /* Header full width in mobile */
+      .header-bar {
+        left: 0;
+        width: 100%;
+      }
+
+      /* Content full width in mobile */
+      .container1 {
+        margin-left: 0;
+        width: 100%;
+        padding-bottom: 5rem;
+      }
+
+     
+
+      /* Show bottom nav in mobile */
+      .bottom-nav {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: transparent;
+        padding: 0.5rem 0;
+        z-index: 200;
+      }
+      .bottom-nav a {
+        color: #fff;
+        text-align: center;
+        font-size: 0.9rem;
+        flex: 1;
+         background: transparent;
+      }
+      .bottom-nav i {
+        display: block;
+        font-size: 1.2rem;
+        margin-bottom: 0.2rem;
+      }
+      .bottom-nav .active {
+        color: #0d6efd;
+      }
+
+.bottom-nav a>i:hover{
+ color: rgb(0, 123, 255);
+ background-color: transparent !important;
+}
+
+
+    }
+
+.fixed-bottom {
+      display:none;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Wrap whole dashboard inside #app so neon cursor works as background -->
+  <div id="app">
+    
+  <!-- top nav for profile  -->
+   <nav class="top-nav fixed-top">
+    <a href="#"><img src="/assets/icons/WhatsApp Image 2025-09-27 at 21.05.31_d088ebc0.jpg" alt=""></a>
+    <a href="#"><i class="far fa-bell"></i></a>
+   </nav>
+  <!-- bottom navbar for mobiles  -->
+    <!-- bottom nav (mobile) -->
+    <!-- Bottom Navbar (Mobile Only) -->
+    <div class="bottom-nav">
+      <a href="./Dashboard.html"  class="active"><i class="fas fa-house"></i></a>
+      <a href="./course.html"><i class="fas fa-book-open"></i></a>
+      <a href="./Attendence.html"><i class="fas fa-calendar"></i></a>
+      <a href="./payment.html"><i class="fas fa-graduation-cap"></i></a>
+      <a href="./assignment.html"><i class="fas fa-tasks"></i></a>
+      <a href="./Quiz.html"><i class="fas fa-question"></i></a>
+    </div>
+  <div class="sidebar fixed-top p-3">
+    <div class="logo p-4">
+      <img src="https://student.saylaniwelfare.com/assets/logo.6lrMPvRL.png" alt="">
+    </div>
+   <div class="links">
+    <a href="./Dashboard.html" class="active"><img src="../assets/icons/dashboard.png" style="width: 18px;height: auto;" alt="">&nbsp; Dashboard</a>
+    <a href="./course.html"><img src="../assets/icons/graduation.png" alt="" style="width: 18px;height: auto;">&nbsp; Courses</a>
+    <a href="./Attendence.html"><img src="../assets/icons/roll-call.png" alt="" style="width: 18px;height: auto;">&nbsp; Attendance</a>
+    <a href="./payment.html"><img src="../assets/icons/tuition-fees.png" alt="" style="width: 18px;height: auto;">&nbsp; Payment</a>
+    <a href="./assignment.html"><img src="../assets/icons/contract.png" alt="" style="width: 18px;height: auto;">&nbsp; Assignment</a>
+    <a href="./Quiz.html"><img src="../assets/icons/quiz.png" alt="" style="width: 18px;height: auto;">&nbsp; Quiz</a>
+   </div>
+    <div class="fixed-bottom">
+      HANNAN AHMED
+      <img src="/assets/icons/WhatsApp Image 2025-09-27 at 21.05.31_d088ebc0.jpg" alt="">
+    </div>
+  </div>
+<aside class="container1">
+  <section class="section-1">
+    <h3>Dashboard</h3>
+    <div class="row" >
+  <div class="col-sm-6 mb-3 mb-sm-0">
+    <div class="card">
+      <div class="card-body">
+       <div>
+         <h3 style="font-weight: 400;">28/29</h3>
+         <img class="greenbg" src="/assets/icons/clock (2).png" alt="">
+       </div>
+        <h5>Attendance</h5>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6">
+    <div class="card">
+      <div class="card-body">
+       <div>
+          <h3 style="font-weight: 400;">2/2</h3>
+        <img class="bluebg" src="/assets/icons/graduate (1).png" alt="">
+       </div>
+        <h5>Assignment</h5>
+      </div>
+    </div>
+  </div>
+</div>
+<h5 id="active-course">Active Course</h5>
+<div class="card">
+  <div class="card-header card-header-smit">
+    <h3 class="web-course">Web and Mobile App Development</h3>
+    <p>WMA</p>
+    <div>
+      <span>Sat 12:00 PM - 03:00 PM</span>
+      <span>Sun 12:00 PM - 03:00 PM</span>
+    </div>
+  </div>
+  <div class="card-body">
+  <div class="details-container">
+    <div class="details">
+      <p><i class="fas fa-hashtag"></i>&nbsp; Batch:6 </p>
+      <p><i class="fas fa-award"></i>&nbsp; Roll:363903</p>
+    </div>
+  <div class="details">
+      <p><i class="fas fa-map-pin"></i>&nbsp; Address: Memon.. </p>
+      <p><i class="fas fa-map-pin"></i>&nbsp; City:Hyderabad</p>
+  </div>
+  </div>
+  </div>
+</div>
+<h5 class="fee">Fee</h5>
+<!-- table for mobiles   --> 
+
+<div class="main-table">
+  <div class="table-container">
+   <div>
+    <h4>Aug 2025</h4>
+    <p>Due: 8 Aug 2025</p>
+    <p>Amount:</p>
+    <p>Voucher:</p>
+    <p>1 Bill Invoice:</p>
+  </div>
+  <div class="right">
+    <h4>Paid</h4>
+    <p>.</p>
+    <p>Rs:1000/-</p>
+    <p>202508363903</p>
+    <p>10033303912521500127</p>
+  </div>
+</div>
+<button class="btn btn-primary" type="button" style="width: 100% !important;border-radius: 0.5rem !important;border: none;">Click to pay!</button>
+
+</div>
+
+
+<div class="table-responsive" style=" background-color: transparent !important;">
+  <table class="table">
+    <tr>
+    <td>Month</td>
+    <td>Amount</td>
+    <td>Due Date</td>
+    <td>Voucher Id</td>
+    <td>1 Bill invoice</td>
+    <td>Status</td>
+  </tr>
+    <tr>
+    <td>Aug 2025</td>
+    <td>Rs: 1000 /-</td>
+    <td>08-Aug-2025</td>
+    <td>202508363903</td>
+    <td>10033303912521500127</td>
+    <td>Paid</td>
+    </tr>
+  </table>
+</div>
+  </section>
+  <section class="section-2">
+    <div class=" card calendar" >
+  <div class="card-body">
+    <h5 class="card-title"><i class="fas fa-briefcase"></i> Class Schedule</h5>
+    <h6 class="text-center p-3">Aug 2025</h6>
+   <div class="d-flex text-center" style="justify-content: space-evenly;"  >
+     <span style="background-color: #22c55e;" class="text-white p-1">Sun<br>17</span>
+    <span class="p-1">Mon<br>18</span>
+    <span class="p-1">Tue<br>19</span>
+    <span class="p-1">Wed<br>20</span>
+    <span class="p-1">Thu<br>21</span>
+    <span class="p-1">Fri<br>22</span>
+    <span style="background-color: #22c55e;" class="text-white p-1">Sat<br>23</span>
+   </div>
+  </div>
+</div>
+<div class="card mt-3" style="border-radius: 1rem !important;">
+  <div class="card-body">
+     <nav class="pages">
+          <a href="./Quiz.html">
+             <button>
+             Quizes
+           </button>
+          </a>
+          
+          <a href="./assignment.html">
+             <button>
+             Assignments
+           </button>
+           </a>
+            <a href="#">
+             <button>
+             Tasks
+           </button>
+           </a>
+        </nav>
+        <h5 class="py-5 px-3 text-center" style="font-weight: 400;">No Upcomming Quizzes Yet</h5>
+  </div>
+</div>
+</section>
+</aside>
+
+
+
+</div> <!-- end #app wrapper -->
+
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+
+ <!-- Neon Cursor JS -->
+ <script type="module">
+  import { neonCursor } from 'https://unpkg.com/threejs-toys@0.0.8/build/threejs-toys.module.cdn.min.js';
+
+  const app = document.getElementById('app');
+
+  // Neon cursor init
+  const cursor = neonCursor({
+    el: app,
+    shaderPoints: 16,
+    curvePoints: 80,
+    curveLerp: 0.5,
+    radius1: 5,
+    radius2: 30,
+    velocityTreshold: 10,
+    sleepRadiusX: 100,
+    sleepRadiusY: 100,
+    sleepTimeCoefX: 0.0025,
+    sleepTimeCoefY: 0.0025
+  });
+
+  // === Circle animation when idle ===
+  let idle = false;
+  let angle = 0;
+  const radius = 120; // circle ka size
+  const centerX = window.innerWidth / 2;
+  const centerY = window.innerHeight / 2;
+
+  // Jab mouse move kare -> idle false
+  window.addEventListener("mousemove", () => {
+    idle = false;
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => idle = true, 2000); // 2 sec idle hone ke baad circle start
+  });
+
+  let idleTimer = setTimeout(() => idle = true, 2000);
+
+  function animate() {
+    requestAnimationFrame(animate);
+
+    if (idle) {
+      angle += 0.02; // speed of rotation
+      const x = centerX + radius * Math.cos(angle);
+      const y = centerY + radius * Math.sin(angle);
+
+      // fake cursor move
+      app.dispatchEvent(new MouseEvent("mousemove", {
+        clientX: x,
+        clientY: y
+      }));
+    }
+  }
+
+  animate();
+</script>
+
+</body>
+</html>

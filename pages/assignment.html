@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./attendance.css">
+  <title>Assignment page BG NEON CURSOR</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body, html, #app {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent !important;
+    }
+    #app {
+      overflow-x:hidden;
+    }
+    #app canvas {
+      display: block;
+      position: fixed;
+      z-index: -1; /* background me daal diya */
+      top: 0;
+      left: 0;
+    }
+
+    /* Transparent Styling */
+    .card {
+      background: transparent !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      border-radius: 1rem !important;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      color: white;
+    }
+    .card:hover {
+      background-color:  rgb(11, 106, 207) !important;
+    }
+    
+      .card-body img {
+      border-radius: 0.5rem;
+      padding: 5px;
+    }
+
+    table {
+      background: transparent !important;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 1rem !important;
+      color: white;
+    }
+    table thead td {
+      background: rgba(255,255,255,0.1) !important;
+      color: #f5f5f5 !important;
+      font-weight: 600;
+    }
+    table tbody td {
+      background: transparent !important;
+      color: #f5f5f5 !important;
+    }
+
+    .sidebar {
+      background:rgba(255,255,255,0.1) !important;
+      color: white;
+    }
+    .sidebar .links a {
+      color: white !important;
+    }
+
+    .sidebar a:hover { background: rgb(11, 106, 207) !important; }
+
+    .top-nav, nav.fixed-bottom {
+      background: rgba(255,255,255,0.1) !important;
+      color: white;
+    }
+
+    /* General responsive fixes */
+    .section-1 {
+      width: 100% !important;
+    }
+    body {
+      overflow-x: hidden;
+      color: white;
+    }
+
+    @media(max-width:300px){
+      button.dropdown-toggle{ display: none; }
+    }
+    @media(max-width:1024px){
+      .heading-div{ margin-top: 2.5rem !important; }
+    }
+    @media (max-width:640px){
+      #six40px{ display: none !important; }
+    }
+    @media (max-width:272px){
+      #two40px{ display: none !important; }
+    }
+
+    *{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-color: #cbcbcb !important;
+}
+.top-nav{
+  display: none;
+}
+nav.fixed-bottom{
+  display: none;
+
+}
+.sidebar{
+  width: 15% !important;
+  min-height:100vh !important;
+  
+}
+.sidebar .logo{
+  border-bottom:1px solid #cdcdcd ;
+}
+.sidebar .logo img{
+  width: 6rem;
+  height: auto;
+}
+.sidebar a{
+  
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  color: #000;
+}
+.links{
+  display: flex;
+  flex-direction: column;
+align-items: left;
+justify-content: center;
+gap: 0.5rem;
+
+}
+.sidebar .active{
+  background-color: rgb(11, 106, 207);
+}
+
+.sidebar .fixed-bottom img{
+    width: 2.2rem;
+  height: auto;
+  border-radius: 100%;
+}
+.container1{
+  display: flex;
+  margin-left: 15%;
+  width: 85%;
+  padding: 0.5rem;
+}
+.sidebar .fixed-bottom{
+  padding: 0.5rem;
+}
+.section-1{
+  width: 70% !important;;
+}
+.section-1>h3{
+  padding: 0.5rem 1rem 2rem 0.5rem;
+}
+.section-1 .card-body>div{
+  display: flex;
+  justify-content: space-between;
+}
+.section-1 .card-body>div img{
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+  padding: 0.5rem;
+}
+.section-1 .card-body>div img.greenbg{
+  background-color: #d1fae5;
+}
+.section-1 .card-body>div img.bluebg{
+  background-color: #efe6ff;
+}
+.section-1 .card-body h5{
+  font-weight: 400;
+}
+.section-1 .card{
+  border-radius: 0.8rem !important;
+}
+#active-course, .fee{
+  padding: 1rem;
+  font-weight: bolder;
+
+  font-size: 1.1rem;
+}
+.card span{
+  background-color: #fff;
+  padding: 0.2rem 0.5rem 0.2rem 0.5rem;
+  border-radius: 0.2rem;
+  border: 1px solid #e0e0e0;
+  margin-right: 0.5rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem !important;
+  font-size: 0.8rem;
+
+}
+.card{
+  overflow:hidden !important;
+}
+.card-header-smit{
+  padding: 1rem !important;
+  background-color: #f8fafc !important;
+}
+h3.web-course{
+  font-weight: 400 !important;
+}
+.card-body .details{
+  width: 49% !important;
+
+  padding-left: 1rem;
+}
+.details-container{
+  display: flex;
+}
+.main-table{
+  display: none;
+}
+.table-container{
+  display: none;
+}
+.section-2{
+  width: 30% !important;
+  padding: 0.5rem;
+}
+.section-2 .calendar{
+  border-radius:1rem;
+  margin-top: 5rem !important;
+}
+nav{
+    background-color: rgb(230, 230, 230);
+    border-radius: 0.5rem;
+   padding: 0.2rem;
+    display: flex;
+    justify-content: space-evenly;
+    font-size: 0.9rem;
+}
+nav a{
+    text-decoration: none;
+    text-align: center;
+    color: rgb(230, 230, 230);
+}
+button{
+   
+    border: none;
+    border-radius:0.1rem !important;
+    padding: 0.1rem;
+    background-color: rgb(230, 230, 230);
+}
+button:hover{
+    background-color: rgb(7, 132, 250) !important;
+}
+
+button{
+color: #fff !important;
+
+}
+  
+
+@media(max-width:1024px){
+  .sidebar{
+    display: none;
+  }
+  .container1{
+    margin: 0 auto;
+    width: 100%;
+    display: block;
+
+  }
+  .section-1{
+    width: 100% !important;
+    padding-bottom:5rem; 
+  }
+  .table-responsive{
+    display: none;
+  }
+  h3.web-course{
+    font-size: 1.3rem;
+  }
+  nav.fixed-bottom{
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem;
+    font-size: 1.4rem;
+    background-color: #fff;
+    box-shadow: 0px -1px 8px gray;
+  }
+.table-container{
+  display: flex !important;
+  justify-content: space-between !important;
+}
+.right{
+  text-align: right;
+}
+.main-table{
+  display: block;
+  padding: 1rem;
+  border: 1px solid #cdcdcd;
+  border-radius: 0.5rem;
+  
+}
+.section-2{
+  width: 100% !important;
+  margin-top: 0 !important;
+}
+.section-2 .calendar{
+  margin-top: 0.5rem !important;
+}
+.fixed-bottom .active{
+color: rgb(0, 123, 255);
+ background-color: transparent !important;
+}
+
+.fixed-bottom a>i:hover{
+  color: rgb(0, 123, 255);
+ background-color: transparent !important;
+}
+
+ .top-nav { left:0; right:0;  display: flex; border: 1px solid  rgba(250, 250, 250, 0.55);
+   border-radius:.5rem;  justify-content: space-between;
+  background-color: transparent; }
+  .top-nav i{
+  font-size: 1.8rem;
+  padding: 0.4rem;
+  margin-right: 24px;
+ }
+ .top-nav img{
+    width: 3rem;
+  height: auto;
+  border-radius: 100%;
+  padding: 0.1rem;
+ }
+}
+
+
+
+.section-1{
+   width: 100% !important; /*full width */
+}
+
+  </style>
+</head>
+<body>
+  <!-- Neon Cursor Background Container -->
+  <div id="app">
+
+  <!-- top nav for profile -->
+  <nav class="top-nav fixed-top">
+    <a href=""><img src="/assets/icons/WhatsApp Image 2025-09-27 at 21.05.31_d088ebc0.jpg" alt=""></a>
+    <a href=""><i style=" color:  #0166fd" !important; class="far fa-bell"></i></a>
+  </nav>
+
+  <!-- bottom navbar for mobiles -->
+  <nav class="fixed-bottom">
+    <a href="./dashboard.html"><i class="fas fa-house"></i></a>
+    <a href="./course.html"><i class="fas fa-book-open"></i></a>
+    <a href="./Attendence.html"><i class="fas fa-box"></i></a>
+    <a href="./payment.html"><i class="fas fa-graduation-cap"></i></a>
+    <a href="./assignment.html" class="active"><i class="fas fa-tasks"></i></a>
+    <a href="./Quiz.html"><i class="fas fa-question"></i></a>
+  </nav>
+
+  <!-- sidebar -->
+  <div class="sidebar fixed-top p-3">
+    <div class="logo p-4">
+      <img src="https://student.saylaniwelfare.com/assets/logo.6lrMPvRL.png" alt="">
+    </div>
+     <div class="links">
+    <a href="./Dashboard.html"><img src="/assets/icons/dashboard.png" style="width: 18px;height: auto;" alt="">&nbsp; Dashboard</a>
+    <a href="./course.html"><img src="/assets/icons/graduation.png" alt="" style="width: 18px;height: auto;">&nbsp; Courses</a>
+    <a href="./Attendence.html"><img src="/assets/icons/roll-call.png" alt="" style="width: 18px;height: auto;">&nbsp; Attendance</a>
+    <a href="./payment.html"><img src="/assets/icons/tuition-fees.png" alt="" style="width: 18px;height: auto;">&nbsp; Payment</a>
+    <a href="./assignment.html"  class="active"><img src="/assets/icons/contract.png" alt="" style="width: 18px;height: auto;">&nbsp; Assignment</a>
+    <a href="./Quiz.html"><img src="/assets/icons/quiz.png" alt="" style="width: 18px;height: auto;">&nbsp; Quiz</a>
+   </div>
+    <div class="fixed-bottom">
+      HANNAN AHMED
+      <img src="/assets/icons/WhatsApp Image 2025-09-27 at 21.05.31_d088ebc0.jpg" alt="">
+    </div>
+  </div>
+
+  <!-- main container -->
+  <aside class="container1">
+    <div class="section-1">
+      <div class="d-flex py-4 pe-2 heading-div" style="justify-content: space-between;flex-wrap: wrap; color: #fff !important;">
+        <h3>ASSIGNMENTS</h3>
+        <div class="dropdown">
+          <button class="btn dropdown-toggle px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Web and Mobile App Development
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Web and Mobile App Development ✅</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- cards -->
+      <div class="row">
+        <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 col-12 mb-sm-0">
+          <div class="card mb-3">
+            <div class="card-body">
+              <div>
+                <h3 style="font-weight: 400;">4</h3>
+                <img style="background-color: #dbeafe;" src="/assets/icons/to-do-list.png">
+              </div>
+              <p>Total Assignments</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 col-12 mb-sm-0">
+          <div class="card mb-3">
+            <div class="card-body">
+              <div>
+                <h3 style="font-weight: 400;">3</h3>
+                <img style="background-color: #fef9c3;" src="/assets/icons/to-do-list (1).png">
+              </div>
+              <p>Submitted</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 col-12 mb-sm-0">
+          <div class="card mb-3">
+            <div class="card-body">
+              <div>
+                <h3 style="font-weight: 400;">2</h3>
+                <img style="background-color: #dcfce7;" src="/assets/icons/check.png">
+              </div>
+              <p>Approved</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 col-12 mb-sm-0">
+          <div class="card mb-3">
+            <div class="card-body">
+              <div>
+                <h3 style="font-weight: 400;">0</h3>
+                <img style="background-color: #fee2e2;" src="/assets/icons/cancel.png">
+              </div>
+              <p>Not Approved</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- table -->
+      <table class="table my-5" style="border-radius: 1rem !important; margin-bottom: 4rem !important;">
+        <thead>
+          <tr>
+            <td>Assignment</td>
+            <td id="six40px">Due Date</td>
+            <td id="two40px">Marks</td>
+            <td>Status</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>14 August Website</td>
+            <td id="six40px">August 19, 2025</td>
+            <td id="two40px">100</td>
+            <td><button class="btn btn-outline-success " style="border-radius: 0.5rem;background-color: transparent;color:#fff;">Approved</button></td>
+          </tr>
+          <tr>
+            <td>Medical Store Website</td>
+            <td id="six40px">August 19, 2025</td>
+            <td id="two40px">100</td>
+            <td><button class="btn btn-outline-success" style="border-radius: 0.5rem;background-color: transparent;color:#fff;">Approved</button></td>
+          </tr>
+          <tr>
+            <td>LMS SMIT USING BOOTSTRAP</td>
+            <td id="six40px">August 19, 2025</td>
+            <td id="two40px">100</td>
+            <td><button class="btn btn-outline-success" style="border-radius: 0.5rem;background-color: transparent;color:#fff;">Approved</button></td>
+          </tr>
+          <tr>
+            <td>ATM MACHINE</td>
+            <td id="six40px">August 19, 2025</td>
+            <td id="two40px">100</td>
+            <td><button class="btn btn-outline-success" style="border-radius: 0.5rem;background-color: transparent;color:#fff;">Approved</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </aside>
+</div>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Neon Cursor Script -->
+  <script type="module">
+    import { neonCursor } from 'https://unpkg.com/threejs-toys@0.0.8/build/threejs-toys.module.cdn.min.js';
+
+    neonCursor({
+      el: document.getElementById('app'),
+      shaderPoints: 16,
+      curvePoints: 80,
+      curveLerp: 0.5,
+      radius1: 5,
+      radius2: 30,
+      velocityTreshold: 10,
+      sleepRadiusX: 100,
+      sleepRadiusY: 100,
+      sleepTimeCoefX: 0.0025,
+      sleepTimeCoefY: 0.0025
+    });
+  </script>
+</body>
+</html>
