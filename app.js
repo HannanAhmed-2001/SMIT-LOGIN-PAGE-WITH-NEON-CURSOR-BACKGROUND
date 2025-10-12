@@ -29,7 +29,7 @@ function checkFunc(event) {
   console.log("Entered:", cnic2, pass2);
 
   if (storedCnic === cnic2 && storedPass === pass2) {
-    window.location.href = "/pages/dashboard.html";
+    window.location.href = "./pages/dashboard.html";
   } else{
     document.getElementById("result").innerText = "invalid Password or CNIC"
   }
